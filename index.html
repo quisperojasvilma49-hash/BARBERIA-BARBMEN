@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARBMEN | Tradición con Filo</title>
+    <meta name="description"
+        content="BARBMEN - Barbería de alta gama. Tradición, estilo y el arte de la masculinidad en cada corte.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Work+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            crema: '#f8f5f0',
+                            negro: '#1e1e1e',
+                            cobre: '#b87d4b',
+                            caoba: '#6b3e26',
+                            verde: '#1f3b2c',
+                            azabache: '#0a0a0a'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Work Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-brand-crema text-brand-negro font-sans;
+            }
+            h1, h2, h3, h4 {
+                @apply font-serif;
+            }
+        }
+
+        /* Custom textures and noise */
+        .noise-bg {
+            position: relative;
+        }
+        .noise-bg::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            z-index: 10;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background-color: rgba(248, 245, 240, 0.8);
+        }
+
+        .service-line {
+            flex-grow: 1;
+            border-bottom: 1px dotted #1e1e1e;
+            margin: 0 10px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body class="noise-bg">
+
+    <!-- Header / Navigation -->
+    <header id="header" class="fixed top-0 w-full z-50 transition-all duration-300 text-white">
+        <nav class="container mx-auto px-6 py-6 flex justify-between items-center transition-all duration-300" id="nav-container">
+            <a href="#" id="logo" class="text-3xl font-serif font-bold tracking-widest uppercase transition-colors duration-300">BARBMEN</a>
+            
+            <!-- Desktop Menu -->
+            <div id="desktop-menu" class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest transition-colors duration-300">
+                <a href="#experiencia" class="hover:text-brand-cobre transition-colors">La Experiencia</a>
+                <a href="#servicios" class="hover:text-brand-cobre transition-colors">Servicios</a>
+                <a href="#espacio" class="hover:text-brand-cobre transition-colors">El Espacio</a>
+                <a href="#equipo" class="hover:text-brand-cobre transition-colors">Los Artesanos</a>
+                <a href="#contacto" class="hover:text-brand-cobre transition-colors">Reserva</a>
+            </div>
+
+            <!-- Hamburger Button -->
+            <button id="menu-btn" class="md:hidden focus:outline-none transition-colors duration-300">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-brand-crema border-t border-gray-200 py-6 px-6 shadow-xl text-brand-negro">
+            <div class="flex flex-col space-y-4 text-center text-lg uppercase font-serif tracking-widest">
+                <a href="#experiencia" class="mobile-link py-2 border-b border-gray-100">La Experiencia</a>
+                <a href="#servicios" class="mobile-link py-2 border-b border-gray-100">Servicios</a>
+                <a href="#espacio" class="mobile-link py-2 border-b border-gray-100">El Espacio</a>
+                <a href="#equipo" class="mobile-link py-2 border-b border-gray-100">Los Artesanos</a>
+                <a href="#contacto" class="mobile-link py-2 font-bold text-brand-cobre">Reserva tu cita</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0">
+                <img src="assets/images/hero.png" alt="Detalle de navaja tradicional"
+                    class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-brand-azabache/60"></div>
+            </div>
+
+            <div class="relative z-10 text-center px-4 max-w-4xl">
+                <h1 class="text-white text-5xl md:text-8xl mb-6 tracking-tight leading-none italic">
+                    Tradición con filo
+                </h1>
+                <p class="text-white/80 text-lg md:text-2xl font-light mb-10 max-w-2xl mx-auto tracking-wide">
+                    Más que un corte, forjamos el estilo de un caballero con el rigor de la vieja escuela.
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <a href="#contacto"
+                        class="w-full md:w-auto px-12 py-4 bg-brand-cobre text-white font-medium uppercase tracking-[0.2em] hover:bg-brand-caoba transition-all shadow-lg active:scale-95">
+                        Reserva tu cita
+                    </a>
+                    <a href="#experiencia"
+                        class="w-full md:w-auto px-12 py-4 border border-white/30 text-white font-medium uppercase tracking-[0.2em] hover:bg-white/10 transition-all backdrop-blur-sm">
+                        Descubre la experiencia
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- The Experience -->
+        <section id="experiencia" class="py-24 px-6 md:py-32 bg-brand-crema">
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="reveal">
+                        <span class="text-brand-cobre uppercase tracking-[0.3em] text-sm block mb-4">Nuestro
+                            Mundo</span>
+                        <h2 class="text-4xl md:text-6xl mb-8 leading-tight">El ritual de la barbería vuelto arte.</h2>
+                        <p class="text-lg text-brand-negro/70 mb-8 leading-relaxed">
+                            En BARBMEN, el reloj se detiene. Aquí, el aroma a cuero y el calor de la toalla nos
+                            devuelven a una época donde el afeitado era un honor. No es solo estética: es la pausa
+                            necesaria para reconectar, entre conversaciones pausadas y el sonido rítmico de la navaja
+                            sobre el cuero.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-8 reveal">
+                        <div class="flex items-start gap-6">
+                            <div class="text-brand-cobre text-3xl"><i class="fas fa-scroll"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 uppercase tracking-widest">Técnicas Ancestrales</h4>
+                                <p class="text-brand-negro/60">Dominamos el arte de la tijera y la navaja tal como se
+                                    hacía hace un siglo.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <div class="text-brand-cobre text-3xl"><i class="fas fa-user-check"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 uppercase tracking-widest">Atención Personalizada</h4>
+                                <p class="text-brand-negro/60">Tu rostro es único. Cada corte es una obra diseñada
+                                    exclusivamente para ti.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <div class="text-brand-cobre text-3xl"><i class="fas fa-crown"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 uppercase tracking-widest">Productos Premium</h4>
+                                <p class="text-brand-negro/60">Solo barros, aceites y pomadas de calibres legendarios
+                                    tocan tu piel.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="servicios" class="py-24 px-6 md:py-32 bg-brand-negro text-white">
+            <div class="container mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                    <span class="text-brand-cobre uppercase tracking-[0.3em] text-sm block mb-4">La Carta de
+                        Navajas</span>
+                    <h2 class="text-4xl md:text-6xl">Servicios de Élite</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-x-16 gap-y-10 reveal">
+                    <!-- Service Item -->
+                    <div class="flex items-end text-lg md:text-xl">
+                        <span class="font-serif italic text-white">Corte de Barbería</span>
+                        <div class="service-line border-white/20"></div>
+                        <span class="font-bold text-brand-cobre">$35</span>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="flex items-end text-lg md:text-xl">
+                        <span class="font-serif italic text-white">Afeitado Clásico Toalla Caliente</span>
+                        <div class="service-line border-white/20"></div>
+                        <span class="font-bold text-brand-cobre">$45</span>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="flex items-end text-lg md:text-xl">
+                        <span class="font-serif italic text-white">Arreglo de Barba con Perfilado</span>
+                        <div class="service-line border-white/20"></div>
+                        <span class="font-bold text-brand-cobre">$25</span>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="flex items-end text-lg md:text-xl">
+                        <span class="font-serif italic text-white">Experiencia Completa (Corte + Afeitado)</span>
+                        <div class="service-line border-white/20"></div>
+                        <span class="font-bold text-brand-cobre">$70</span>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="flex items-end text-lg md:text-xl">
+                        <span class="font-serif italic text-white">Masaje Capilar & Tónico</span>
+                        <div class="service-line border-white/20"></div>
+                        <span class="font-bold text-brand-cobre">$15</span>
+                    </div>
+                    <!-- Service Item -->
+                    <div class="flex items-end text-lg md:text-xl">
+                        <span class="font-serif italic text-white">Limpieza Facial Expresiva</span>
+                        <div class="service-line border-white/20"></div>
+                        <span class="font-bold text-brand-cobre">$30</span>
+                    </div>
+                </div>
+
+                <div class="mt-20 text-center reveal">
+                    <a href="#contacto"
+                        class="inline-block border border-brand-cobre px-12 py-4 text-brand-cobre font-medium uppercase tracking-[0.2em] hover:bg-brand-cobre hover:text-white transition-all">
+                        Reservar ahora
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Space -->
+        <section id="espacio" class="py-24 px-6 md:py-32 bg-brand-crema">
+            <div class="container mx-auto">
+                <div class="mb-16 reveal">
+                    <h2 class="text-4xl md:text-6xl mb-4">El Santuario</h2>
+                    <p class="text-brand-negro/60 text-lg uppercase tracking-widest italic">Atmósfera cinemática y
+                        confort absoluto.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+                    <div class="md:col-span-8 overflow-hidden group">
+                        <img src="assets/images/interior.png" alt="Interior de la barbería"
+                            class="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0">
+                    </div>
+                    <div class="md:col-span-4 grid grid-rows-2 gap-6">
+                        <div class="overflow-hidden group">
+                            <div
+                                class="w-full h-full bg-brand-verde/20 flex items-center justify-center p-8 text-center border border-brand-verde/10 italic font-serif text-2xl">
+                                "La calidad no es un acto, es un hábito."
+                            </div>
+                        </div>
+                        <div class="overflow-hidden group">
+                            <div
+                                class="w-full h-full bg-brand-caoba/10 flex flex-col justify-center p-8 border border-brand-caoba/10">
+                                <h4 class="font-bold text-brand-caoba text-xl mb-4 uppercase">Detalles que importan</h4>
+                                <ul class="space-y-2 text-sm text-brand-negro/70 uppercase tracking-widest">
+                                    <li>• Sillas de 1950 restauradas</li>
+                                    <li>• Bourbon de cortesía</li>
+                                    <li>• Vinilos de Blues</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Team -->
+        <section id="equipo" class="py-24 px-6 md:py-32 bg-brand-crema border-t border-brand-negro/5">
+            <div class="container mx-auto">
+                <div class="text-center mb-20 reveal">
+                    <span class="text-brand-cobre uppercase tracking-[0.3em] text-sm block mb-4">Los Artesanos</span>
+                    <h2 class="text-4xl md:text-6xl">Manos de Maestro</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-16 max-w-5xl mx-auto">
+                    <!-- Barber 1 -->
+                    <div class="reveal">
+                        <div class="relative overflow-hidden group mb-8">
+                            <img src="assets/images/barber1.png" alt="Maestro de la tijera"
+                                class="w-full h-[600px] object-cover filter contrast-125">
+                            <div
+                                class="absolute inset-x-0 bottom-0 bg-brand-azabache/80 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                                <p class="text-white italic text-lg leading-relaxed">"Cada corte es una oportunidad para
+                                    redefinir el carácter de un hombre."</p>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl mb-1">Julian "Navaja" Thorne</h3>
+                        <p class="text-brand-cobre uppercase tracking-widest text-sm font-bold">Maestro de la tijera</p>
+                    </div>
+                    <!-- Barber 2 -->
+                    <div class="reveal">
+                        <div class="relative overflow-hidden group mb-8">
+                            <img src="assets/images/barber2.png" alt="Especialista en barbas"
+                                class="w-full h-[600px] object-cover grayscale brightness-90">
+                            <div
+                                class="absolute inset-x-0 bottom-0 bg-brand-cobre/90 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                                <p class="text-white italic text-lg leading-relaxed">"La barba es el marco del alma.
+                                    Domemos lo salvaje con elegancia."</p>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl mb-1">Marco "Cobre" Rossi</h3>
+                        <p class="text-brand-cobre uppercase tracking-widest text-sm font-bold">Especialista en barbas
+                            salvajes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking & Location -->
+        <section id="contacto" class="py-24 px-6 md:py-32 bg-brand-azabache text-white relative">
+            <div class="container mx-auto">
+                <div class="grid md:grid-cols-2 gap-20 items-center">
+                    <div class="reveal">
+                        <h2 class="text-5xl md:text-7xl mb-10 leading-none">Únete al <br>Club de Caballeros.</h2>
+                        <div class="space-y-8 mb-12">
+                            <div class="flex items-start gap-6">
+                                <div class="text-brand-cobre text-2xl mt-1"><i class="fas fa-map-marker-alt"></i></div>
+                                <div>
+                                    <h5 class="font-bold uppercase tracking-widest mb-1">Ubicación</h5>
+                                    <p class="text-white/60">Calle de la Forja 42, Barrio Industrial<br>Madrid, España
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-6">
+                                <div class="text-brand-cobre text-2xl mt-1"><i class="fas fa-clock"></i></div>
+                                <div>
+                                    <h5 class="font-bold uppercase tracking-widest mb-1">Horarios</h5>
+                                    <p class="text-white/60">Luz - Sab: 09:00 - 21:00<br>Dom: Descanso de Artesanos</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-6">
+                                <div class="text-brand-cobre text-2xl mt-1"><i class="fas fa-phone"></i></div>
+                                <div>
+                                    <h5 class="font-bold uppercase tracking-widest mb-1">Contacto</h5>
+                                    <p class="text-white/60">+34 912 345 678<br>hola@barbmen.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#"
+                            class="inline-block w-full py-6 bg-brand-cobre text-white text-xl font-bold uppercase tracking-[0.3em] text-center hover:bg-brand-caoba transition-all shadow-xl active:scale-95">
+                            Reserva Online
+                        </a>
+                    </div>
+                    <div class="h-[500px] w-full bg-brand-negro grayscale border border-white/5 overflow-hidden reveal">
+                        <!-- Simulated interactive map -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.4!2d-3.7!3d40.4!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDI0JzAwLjAiTiAzwrA0MicwMC4wIlc!5e0!3m2!1sen!2ses!4v1620000000000!5m2!1sen!2ses"
+                            width="100%" height="100%"
+                            style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(85%) contrast(110%);"
+                            allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black text-white/40 border-t border-white/5">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <p class="text-sm font-light tracking-widest">
+                &copy; <span id="year"></span> BARBMEN BARBER SHOP. FORJANDO ESTILO DESDE 2010.
+            </p>
+            <div class="flex space-x-6 text-xl">
+                <a href="#" class="hover:text-brand-cobre transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-cobre transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-brand-cobre transition-colors"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <p class="text-xs uppercase tracking-widest">Design by Elite Digital Craftsmen</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // DOM Elements
+        const header = document.getElementById('header');
+        const navContainer = document.getElementById('nav-container');
+        const logo = document.getElementById('logo');
+        const desktopMenu = document.getElementById('desktop-menu');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Hamburger Menu Logic
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // X icon
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7'); // Hamburger icon
+            }
+        });
+
+        // Close menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+            });
+        });
+
+        // Sticky Header / Reveal Logic
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('nav-blur', 'shadow-md');
+                header.classList.remove('text-white');
+                header.classList.add('text-brand-negro');
+                navContainer.classList.remove('py-6');
+                navContainer.classList.add('py-4');
+            } else {
+                header.classList.remove('nav-blur', 'shadow-md');
+                header.classList.add('text-white');
+                header.classList.remove('text-brand-negro');
+                navContainer.classList.remove('py-4');
+                navContainer.classList.add('py-6');
+            }
+        });
+
+        // Intersection Observer for Reveal Sections
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Smooth Scroll (already handled by class="scroll-smooth" in html tag, 
+        // but adding JS for extra compatibility or custom behavior if needed)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80, // Offset for sticky header
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
